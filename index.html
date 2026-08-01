@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们的两周年纪念 · 致最爱的你</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Dancing+Script:wght@600;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ 基础与变量 ============ */
+  :root{
+    --rose:#ff7a9c;
+    --rose-deep:#e84a6f;
+    --pink-soft:#ffd9e3;
+    --lavender:#d8b9ff;
+    --peach:#ffd9b8;
+    --cream:#fff5f7;
+    --gold:#e8b96b;
+    --ink:#5a3a44;
+    --glass:rgba(255,255,255,.55);
+    --glass-border:rgba(255,255,255,.7);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Noto Serif SC',serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#fff0f5 0%,#ffe4ef 25%,#f3e0ff 55%,#fff1e0 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    line-height:1.8;
+  }
+  /* 背景柔光斑 */
+  body::before,body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(80px);
+    z-index:-1;opacity:.5;pointer-events:none;
+  }
+  body::before{width:380px;height:380px;background:#ffb3cc;top:-80px;left:-80px}
+  body::after{width:420px;height:420px;background:#c9a3ff;bottom:-100px;right:-100px}
+
+  /* ============ 漂浮爱心粒子层 ============ */
+  .hearts-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .heart{
+    position:absolute;bottom:-40px;
+    font-size:18px;color:var(--rose);
+    animation:floatUp linear infinite;
+    opacity:.0;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}
+    10%{opacity:.8}
+    50%{opacity:.7}
+    100%{transform:translateY(-110vh) rotate(360deg) scale(1);opacity:0}
+  }
+
+  /* ============ 通用容器 ============ */
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  section{padding:70px 0}
+
+  /* ============ 顶部导航 ============ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:center;gap:26px;
+    padding:14px 20px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,245,247,.6);
+    border-bottom:1px solid rgba(255,255,255,.6);
+    transition:all .3s;
+  }
+  nav a{
+    text-decoration:none;color:var(--ink);font-size:14px;
+    font-family:'ZCOOL XiaoWei',serif;letter-spacing:2px;
+    position:relative;padding:4px 2px;transition:color .3s;
+  }
+  nav a::after{
+    content:"";position:absolute;left:50%;bottom:-2px;width:0;height:2px;
+    background:var(--rose-deep);transition:all .3s;transform:translateX(-50%);
+  }
+  nav a:hover{color:var(--rose-deep)}
+  nav a:hover::after{width:100%}
+
+  /* ============ 首屏 Hero ============ */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding-top:60px;position:relative;
+  }
+  .hero .badge{
+    font-family:'Dancing Script',cursive;font-size:clamp(20px,5vw,30px);
+    color:var(--rose-deep);margin-bottom:6px;
+    animation:fadeInDown 1.2s ease;
+  }
+  .hero h1{
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:clamp(46px,12vw,96px);
+    background:linear-gradient(135deg,var(--rose-deep),var(--rose),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1.2;margin-bottom:14px;
+    animation:fadeInUp 1.2s ease .2s both;
+    text-shadow:0 4px 20px rgba(232,74,111,.15);
+  }
+  .hero .sub{
+    font-family:'ZCOOL XiaoWei',serif;font-size:clamp(15px,4vw,20px);
+    color:var(--ink);letter-spacing:4px;margin-bottom:40px;
+    animation:fadeInUp 1.2s ease .4s both;
+  }
+  .hero .couple{
+    display:flex;align-items:center;gap:18px;
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(22px,6vw,38px);color:var(--rose-deep);
+    animation:fadeInUp 1.2s ease .6s both;
+  }
+  .hero .couple .heart-icon{
+    display:inline-block;animation:beat 1.4s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}40%{transform:scale(1)}55%{transform:scale(1.15)}}
+  .scroll-hint{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    font-size:13px;color:var(--ink);opacity:.6;letter-spacing:2px;
+    animation:bounce 2s infinite;
+  }
+  .scroll-hint::after{content:" ↓";display:block;text-align:center;margin-top:4px}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes skeleton{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* ============ 区块标题 ============ */
+  .sec-title{
+    text-align:center;margin-bottom:46px;
+  }
+  .sec-title h2{
+    font-family:'Ma Shan Zheng',cursive;
+    font-size:clamp(30px,7vw,46px);
+    color:var(--rose-deep);position:relative;display:inline-block;
+  }
+  .sec-title h2::before,.sec-title h2::after{
+    content:"❀";color:var(--gold);font-size:.6em;vertical-align:middle;
+    margin:0 14px;
+  }
+  .sec-title p{
+    font-family:'ZCOOL XiaoWei',serif;color:var(--ink);opacity:.7;
+    letter-spacing:3px;margin-top:8px;font-size:14px;
+  }
+
+  /* ============ 计时器 ============ */
+  .counter-card{
+    background:var(--glass);backdrop-filter:blur(14px);
+    border:1px solid var(--glass-border);
+    border-radius:28px;padding:40px 24px;
+    box-shadow:0 20px 50px rgba(232,74,111,.12);
+    text-align:center;
+  }
+  .counter-card .quote-top{
+    font-family:'ZCOOL XiaoWei',serif;font-size:16px;color:var(--ink);
+    opacity:.8;margin-bottom:26px;letter-spacing:2px;
+  }
+  .counter-grid{
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+  }
+  .counter-item{
+    min-width:84px;padding:18px 10px;border-radius:18px;
+    background:linear-gradient(145deg,#fff,#ffe4ef);
+    box-shadow:0 8px 20px rgba(232,74,111,.1);
+  }
+  .counter-item .num{
+    font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(28px,7vw,42px);color:var(--rose-deep);
+    line-height:1;
+  }
+  .counter-item .label{
+    font-size:12px;letter-spacing:2px;color:var(--ink);opacity:.7;margin-top:6px;
+  }
+  .counter-card .quote-bottom{
+    margin-top:26px;font-family:'Ma Shan Zheng',cursive;
+    font-size:clamp(18px,4vw,24px);color:var(--rose-deep);
+  }
+
+  /* ============ 照片墙 ============ */
+  .gallery{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .photo{
+    position:relative;border-radius:20px;overflow:hidden;
+    aspect-ratio:3/4;cursor:pointer;
+    box-shadow:0 14px 34px rgba(232,74,111,.15);
+    transition:transform .5s,box-shadow .5s;
+    opacity:0;transform:translateY(40px);
+  }
+  .photo.show{opacity:1;transform:translateY(0)}
+  .photo:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 22px 46px rgba(232,74,111,.25)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s;background:linear-gradient(135deg,#ffe4ef,#f3e0ff);background-size:200% 200%;animation:skeleton 1.4s ease infinite}
+  .photo:hover img{transform:scale(1.08)}
+  .photo .caption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:30px 16px 14px;text-align:center;
+    background:linear-gradient(transparent,rgba(232,74,111,.85));
+    color:#fff;font-family:'ZCOOL XiaoWei',serif;font-size:14px;letter-spacing:2px;
+  }
+  /* 让中间一张大一点，错落有致 */
+  .photo.feature{grid-row:span 2;aspect-ratio:3/5}
+
+  /* 照片占位提示（替换你的照片后可删除此样式） */
+  .photo .placeholder-tag{
+    position:absolute;top:10px;left:10px;z-index:2;
+    background:rgba(255,255,255,.85);color:var(--rose-deep);
+    font-size:11px;padding:4px 10px;border-radius:20px;letter-spacing:1px;
+  }
+
+  /* ============ 时光信件 ============ */
+  .letter{
+    background:var(--glass);backdrop-filter:blur(14px);
+    border:1px solid var(--glass-border);border-radius:28px;
+    padding:46px clamp(24px,6vw,60px);
+    box-shadow:0 20px 50px rgba(232,74,111,.12);
+    position:relative;
+  }
+  .letter::before{
+    content:"❤";position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;font-size:22px;
+    box-shadow:0 8px 20px rgba(232,74,111,.4);
+  }
+  .letter h3{
+    font-family:'Ma Shan Zheng',cursive;font-size:26px;color:var(--rose-deep);
+    text-align:center;margin-bottom:22px;
+  }
+  .letter p{
+    font-family:'ZCOOL XiaoWei',serif;font-size:17px;color:var(--ink);
+    margin-bottom:16px;letter-spacing:1px;
+  }
+  .letter .sig{
+    text-align:right;font-family:'Dancing Script',cursive;
+    font-size:24px;color:var(--rose-deep);margin-top:10px;
+  }
+
+  /* ============ 情话轮播 ============ */
+  .quotes{
+    display:flex;gap:20px;overflow-x:auto;padding:10px 4px 20px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:var(--rose) transparent;
+  }
+  .quotes::-webkit-scrollbar{height:6px}
+  .quotes::-webkit-scrollbar-thumb{background:var(--rose);border-radius:6px}
+  .quote-card{
+    flex:0 0 80%;max-width:340px;scroll-snap-align:center;
+    background:linear-gradient(145deg,#fff,#ffe4ef);
+    border-radius:22px;padding:30px 26px;
+    box-shadow:0 14px 34px rgba(232,74,111,.12);
+    position:relative;
+  }
+  .quote-card .mark{
+    font-family:'Dancing Script',cursive;font-size:50px;color:var(--rose);
+    line-height:.5;opacity:.6;
+  }
+  .quote-card p{
+    font-family:'ZCOOL XiaoWei',serif;font-size:17px;color:var(--ink);
+    margin:14px 0;letter-spacing:1px;
+  }
+  .quote-card .from{font-size:13px;color:var(--rose-deep);text-align:right}
+
+  /* ============ 页脚 ============ */
+  footer{
+    text-align:center;padding:50px 20px 60px;
+    font-family:'ZCOOL XiaoWei',serif;color:var(--ink);
+  }
+  footer .big-heart{font-size:40px;animation:beat 1.4s ease-in-out infinite;display:block;margin-bottom:10px}
+  footer p{opacity:.75;letter-spacing:2px;font-size:14px}
+  footer .made{margin-top:14px;font-size:12px;opacity:.55}
+
+  /* ============ 灯箱 ============ */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(40,10,20,.85);
+    backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;
+    padding:30px;
+  }
+  .lightbox.open{display:flex;animation:fadeIn .3s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .lightbox img{max-width:90%;max-height:85vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lightbox .close{position:absolute;top:20px;right:24px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+
+  /* ============ 音乐播放器 ============ */
+  .music-btn{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(232,74,111,.4);
+    transition:transform .3s,box-shadow .3s;
+  }
+  .music-btn:hover{transform:scale(1.08);box-shadow:0 12px 30px rgba(232,74,111,.5)}
+  .music-btn.playing{animation:musicPulse 2s ease-in-out infinite}
+  @keyframes musicPulse{
+    0%,100%{box-shadow:0 8px 24px rgba(232,74,111,.4),0 0 0 0 rgba(232,74,111,.5)}
+    50%{box-shadow:0 8px 24px rgba(232,74,111,.4),0 0 0 14px rgba(232,74,111,0)}
+  }
+  .music-btn .icon-rotate{display:inline-block;transition:transform 1s linear}
+  .music-btn.playing .icon-rotate{animation:spin 3s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* 音乐开启提示条 */
+  .music-hint{
+    position:fixed;right:22px;bottom:90px;z-index:60;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    color:var(--rose-deep);font-family:'ZCOOL XiaoWei',serif;font-size:13px;
+    padding:10px 16px;border-radius:20px;letter-spacing:1px;
+    box-shadow:0 8px 20px rgba(232,74,111,.18);
+    opacity:0;transform:translateY(10px);transition:all .4s;pointer-events:none;
+    max-width:240px;
+  }
+  .music-hint.show{opacity:1;transform:translateY(0)}
+  .music-hint::after{
+    content:"";position:absolute;right:18px;bottom:-6px;width:12px;height:12px;
+    background:rgba(255,255,255,.92);transform:rotate(45deg);
+  }
+  /* 首次进入的音乐邀请浮层 */
+  .music-invite{
+    position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    background:rgba(40,10,20,.55);backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .5s;padding:20px;
+  }
+  .music-invite.show{opacity:1;pointer-events:auto}
+  .music-invite .panel{
+    background:rgba(255,245,247,.96);border-radius:24px;padding:36px 30px;
+    text-align:center;max-width:320px;
+    box-shadow:0 20px 50px rgba(232,74,111,.3);
+    transform:scale(.9);transition:transform .5s;
+  }
+  .music-invite.show .panel{transform:scale(1)}
+  .music-invite .note{font-size:46px;animation:beat 1.4s ease-in-out infinite;display:block;margin-bottom:14px}
+  .music-invite h3{font-family:'Ma Shan Zheng',cursive;font-size:24px;color:var(--rose-deep);margin-bottom:10px}
+  .music-invite p{font-family:'ZCOOL XiaoWei',serif;font-size:14px;color:var(--ink);opacity:.8;margin-bottom:22px;letter-spacing:1px}
+  .music-invite .btns{display:flex;gap:12px;justify-content:center}
+  .music-invite button{
+    border:none;cursor:pointer;border-radius:20px;padding:10px 22px;font-size:14px;
+    font-family:'ZCOOL XiaoWei',serif;letter-spacing:1px;transition:transform .2s;
+  }
+  .music-invite button:hover{transform:translateY(-2px)}
+  .music-invite .btn-yes{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;box-shadow:0 6px 16px rgba(232,74,111,.4)}
+  .music-invite .btn-no{background:#fff;color:var(--ink);border:1px solid #f0d0d8}
+
+  /* ============ 响应式 ============ */
+  /* 平板及以下 */
+  @media (max-width:720px){
+    section{padding:50px 0}
+    .wrap{padding:0 16px}
+    nav{gap:14px;padding:10px 12px;flex-wrap:wrap}
+    nav a{font-size:12px;letter-spacing:1px}
+    .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+    .photo.feature{grid-row:span 1;aspect-ratio:3/4}
+    .counter-item{min-width:70px;padding:14px 6px}
+    .letter{padding:36px 22px}
+    .quote-card{flex:0 0 78%}
+    .music-btn{width:50px;height:50px;font-size:20px;right:16px;bottom:16px}
+    .music-hint{right:16px;bottom:78px;font-size:12px}
+  }
+  /* 大屏手机 */
+  @media (max-width:480px){
+    .hero{padding-top:70px;min-height:100vh}
+    .hero h1{font-size:48px}
+    .hero .sub{font-size:14px;letter-spacing:2px;margin-bottom:30px}
+    .hero .couple{font-size:26px;gap:12px}
+    .gallery{grid-template-columns:1fr 1fr;gap:10px}
+    .counter-grid{gap:8px}
+    .counter-item{min-width:0;flex:1 1 calc(25% - 8px);padding:12px 4px}
+    .counter-item .num{font-size:26px}
+    .counter-item .label{font-size:10px;letter-spacing:1px}
+    .counter-card{padding:30px 16px}
+    .counter-card .quote-top{font-size:14px;margin-bottom:20px}
+    .counter-card .quote-bottom{font-size:20px;margin-top:20px}
+    .letter{padding:30px 18px;border-radius:22px}
+    .letter h3{font-size:22px;margin-bottom:16px}
+    .letter p{font-size:15px;letter-spacing:.5px}
+    .sec-title h2{font-size:30px}
+    .sec-title p{font-size:12px}
+    .quote-card{flex:0 0 85%;padding:24px 20px}
+    .quote-card p{font-size:15px}
+    .music-invite .panel{padding:28px 22px}
+    .music-invite h3{font-size:21px}
+    .music-invite p{font-size:13px}
+  }
+  /* 小屏手机（iPhone SE 等）*/
+  @media (max-width:360px){
+    .hero h1{font-size:42px}
+    .hero .badge{font-size:18px}
+    nav{gap:10px}
+    nav a{font-size:11px;letter-spacing:.5px}
+    .gallery{grid-template-columns:1fr 1fr;gap:8px}
+    .counter-grid{gap:6px}
+    .counter-item{padding:10px 2px}
+    .counter-item .num{font-size:22px}
+    .letter{padding:26px 16px}
+    .letter p{font-size:14px}
+    .quote-card{flex:0 0 88%}
+    footer p{font-size:13px}
+  }
+  /* 横屏适配 */
+  @media (max-height:480px) and (orientation:landscape){
+    .hero{min-height:100vh;padding-top:60px}
+    .hero h1{font-size:40px}
+    .hero .sub{margin-bottom:18px}
+    .hero .couple{font-size:22px}
+    .scroll-hint{display:none}
+  }
+  /* 防止图片在小屏横向溢出 */
+  img{max-width:100%;height:auto}
+  /* 触摸设备：禁用 hover 放大，避免点照片后被放大挡住 */
+  @media (hover:none){
+    .photo:hover{transform:none}
+    .photo:hover img{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- 漂浮爱心层 -->
+<div class="hearts-layer" id="hearts"></div>
+
+<!-- 顶部导航 -->
+<nav>
+  <a href="#hero">首页</a>
+  <a href="#counter">时光</a>
+  <a href="#gallery">回忆</a>
+  <a href="#letter">情书</a>
+  <a href="#quotes">情话</a>
+</nav>
+
+<!-- 首屏 -->
+<section class="hero" id="hero">
+  <div class="badge">Happy 2-Year Anniversary</div>
+  <h1>我们的两周年纪念</h1>
+  <div class="sub">致 我最爱的卓少娜 · 两年同行 一生欢喜</div>
+  <div class="couple">
+    <span>梁广朝</span>
+    <span class="heart-icon">❤</span>
+    <span>卓少娜</span>
+  </div>
+  <div class="scroll-hint">向下滚动，开启我们的故事</div>
+</section>
+
+<!-- 在一起计时 -->
+<section id="counter">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>时光正好</h2>
+      <p>从那一刻起，每一秒都被珍藏</p>
+    </div>
+    <div class="counter-card">
+      <div class="quote-top">「 自我们在一起那天起，时间便有了温度 」</div>
+      <div class="counter-grid" id="counterGrid">
+        <div class="counter-item"><div class="num" id="d-days">0</div><div class="label">天</div></div>
+        <div class="counter-item"><div class="num" id="d-hours">0</div><div class="label">时</div></div>
+        <div class="counter-item"><div class="num" id="d-mins">0</div><div class="label">分</div></div>
+        <div class="counter-item"><div class="num" id="d-secs">0</div><div class="label">秒</div></div>
+      </div>
+      <div class="quote-bottom">遇见你，是我所有好运的总和</div>
+    </div>
+  </div>
+</section>
+
+<!-- 照片墙 -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>定格美好</h2>
+      <p>每一张，都是心动瞬间</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <!--
+        使用说明：
+        把下面的 <img src="..."> 换成你们两人的合照即可。
+        推荐把照片放在同目录的 images 文件夹，写成 src="images/01.jpg"
+        删掉对应的 <span class="placeholder-tag"> 提示标签。
+      -->
+      <div class="photo feature">
+        <img src="images/1.jpg" alt="合照1" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#ffd9e3,#d8b9ff)';this.style.objectFit='none';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e84a6f%22 font-size=%2224%22 text-anchor=%22middle%22>照片1</text></svg>'">
+        <div class="caption">旋转木马的那个时刻</div>
+      </div>
+      <div class="photo">
+        <img src="images/2.jpg" alt="合照2" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#ffd9e3,#d8b9ff)';this.style.objectFit='none';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e84a6f%22 font-size=%2224%22 text-anchor=%22middle%22>照片2</text></svg>'">
+        <div class="caption">地铁的嬉戏</div>
+      </div>
+      <div class="photo">
+        <img src="images/3.jpg" alt="合照3" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#ffd9e3,#d8b9ff)';this.style.objectFit='none';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e84a6f%22 font-size=%2224%22 text-anchor=%22middle%22>照片3</text></svg>'">
+        <div class="caption">貌美如花的我们</div>
+      </div>
+      <div class="photo">
+        <img src="images/4.jpg" alt="合照4" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#ffd9e3,#d8b9ff)';this.style.objectFit='none';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e84a6f%22 font-size=%2224%22 text-anchor=%22middle%22>照片4</text></svg>'">
+        <div class="caption">香港游玩☺️</div>
+      </div>
+      <div class="photo">
+        <img src="images/5.jpg" alt="合照5" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#ffd9e3,#d8b9ff)';this.style.objectFit='none';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e84a6f%22 font-size=%2224%22 text-anchor=%22middle%22>照片5</text></svg>'">
+        <div class="caption">小雷音寺游玩</div>
+      </div>
+      <div class="photo">
+        <img src="images/6.jpg" alt="合照6" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.background='linear-gradient(135deg,#ffd9e3,#d8b9ff)';this.style.objectFit='none';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><text x=%2250%25%22 y=%2250%25%22 fill=%22%23e84a6f%22 font-size=%2224%22 text-anchor=%22middle%22>照片6</text></svg>'">
+        <div class="caption">登高望远</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 情书 -->
+<section id="letter">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>写给你</h2>
+      <p>有些话，想慢慢说给你听</p>
+    </div>
+    <div class="letter">
+      <h3>致最亲爱的卓少娜</h3>
+      <p>两年，七百三十个日夜，一万七千五百二十个小时。</p>
+      <p>放在漫长的一生里，它或许只是短短一瞬；可对我而言，这七百三十天里发生的每一件小事，都被我悄悄收进了心里最柔软的角落。</p>
+      <p>谢谢你愿意牵起我的手，谢谢你愿意听我说那些琐碎的日常，谢谢你笑起来的样子，让整个世界都变得温柔。</p>
+      <p>两年只是一个开始。我想要的，是和你走过更多的春夏秋冬，看更多的日落与星空，把每一个平凡的日子，都过成只属于我们的纪念日。</p>
+      <p>余生很长，幸好有你。两周年快乐，我的宝贝。</p>
+      <div class="sig">— 永远爱你的我</div>
+    </div>
+  </div>
+</section>
+
+<!-- 情话轮播 -->
+<section id="quotes">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>想说的话</h2>
+      <p>滑动查看，每一句都是真心</p>
+    </div>
+    <div class="quotes">
+      <div class="quote-card">
+        <div class="mark">"</div>
+        <p>这世间所有的相遇，都是久别重逢。而我与你的重逢，是最甜的那一种。</p>
+        <div class="from">— 给你</div>
+      </div>
+      <div class="quote-card">
+        <div class="mark">"</div>
+        <p>喜欢你，是我做过最认真的事；爱你，是我余生最想坚持的事。</p>
+        <div class="from">— 给你</div>
+      </div>
+      <div class="quote-card">
+        <div class="mark">"</div>
+        <p>两年很短，短到我还没看够你的笑容；两年也很长，长到我已经在脑海里和你过完了一生。</p>
+        <div class="from">— 给你</div>
+      </div>
+      <div class="quote-card">
+        <div class="mark">"</div>
+        <p>想和你一起，把平淡的日子过成诗，把每个清晨和黄昏都写成情书。</p>
+        <div class="from">— 给你</div>
+      </div>
+      <div class="quote-card">
+        <div class="mark">"</div>
+        <p>如果幸福有形状，那一定是你靠在我肩头的样子。</p>
+        <div class="from">— 给你</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <span class="big-heart">❤</span>
+  <p>两周年纪念 · 梁广朝 & 卓少娜 · 与你相遇，三生有幸</p>
+  <p class="made">Made with love · 2026</p>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <span class="close" id="lbClose">×</span>
+  <img id="lbImg" src="" alt="放大查看">
+</div>
+
+<!-- 音乐播放器：把你的音乐文件命名为 music.mp3 放在同目录即可 -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<div class="music-hint" id="musicHint">点击播放我们的歌</div>
+<button class="music-btn" id="musicBtn" aria-label="播放/暂停音乐">
+  <span class="icon-rotate" id="musicIcon">♪</span>
+</button>
+
+<!-- 首次进入的音乐邀请浮层 -->
+<div class="music-invite" id="musicInvite">
+  <div class="panel">
+    <span class="note">🎵</span>
+    <h3>是否播放背景音乐？</h3>
+    <p>为你准备了一首浪漫的旋律<br>愿它陪伴你浏览我们的故事</p>
+    <div class="btns">
+      <button class="btn-yes" id="inviteYes">播放音乐</button>
+      <button class="btn-no" id="inviteNo">静静欣赏</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== 1. 在一起的起始时间（请改成你们在一起的真实日期时间）====== */
+// 格式：年-月-日 时:分:秒  —— 改成你们确定关系的那一刻
+const START_DATE = new Date('2024-08-02T00:00:00');
+
+function updateCounter(){
+  const now = new Date();
+  let diff = Math.max(0, now - START_DATE);
+  const days = Math.floor(diff / 86400000); diff -= days*86400000;
+  const hours = Math.floor(diff / 3600000); diff -= hours*3600000;
+  const mins = Math.floor(diff / 60000); diff -= mins*60000;
+  const secs = Math.floor(diff / 1000);
+  document.getElementById('d-days').textContent = days;
+  document.getElementById('d-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('d-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('d-secs').textContent = String(secs).padStart(2,'0');
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* ====== 2. 漂浮爱心粒子 ====== */
+const heartsLayer = document.getElementById('hearts');
+const heartChars = ['❤','♥','❀','✿','♡'];
+function spawnHeart(){
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+  const size = 14 + Math.random()*22;
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = size + 'px';
+  h.style.color = ['#ff7a9c','#e84a6f','#ffb3cc','#e8b96b','#d8b9ff'][Math.floor(Math.random()*5)];
+  const dur = 8 + Math.random()*8;
+  h.style.animationDuration = dur + 's';
+  heartsLayer.appendChild(h);
+  setTimeout(()=>h.remove(), dur*1000);
+}
+setInterval(spawnHeart, 600);
+// 初始多生成几个
+for(let i=0;i<8;i++) setTimeout(spawnHeart, i*200);
+
+/* ====== 3. 照片墙滚动入场动画 ====== */
+const photos = document.querySelectorAll('.photo');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('show'), i*120);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.15});
+photos.forEach(p=>io.observe(p));
+
+/* ====== 4. 灯箱（点击照片放大）====== */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbClose = document.getElementById('lbClose');
+photos.forEach(p=>{
+  p.addEventListener('click', ()=>{
+    const img = p.querySelector('img');
+    lbImg.src = img.src;
+    lightbox.classList.add('open');
+  });
+});
+lbClose.addEventListener('click', ()=>lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lightbox.classList.remove('open'); });
+
+/* ====== 5. 导航栏滚动透明度 ====== */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 60){
+    nav.style.background = 'rgba(255,245,247,.85)';
+    nav.style.boxShadow = '0 4px 20px rgba(232,74,111,.08)';
+  }else{
+    nav.style.background = 'rgba(255,245,247,.6)';
+    nav.style.boxShadow = 'none';
+  }
+});
+
+/* ====== 6. 背景音乐控制 ====== */
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+const musicIcon = document.getElementById('musicIcon');
+const musicHint = document.getElementById('musicHint');
+const musicInvite = document.getElementById('musicInvite');
+const inviteYes = document.getElementById('inviteYes');
+const inviteNo = document.getElementById('inviteNo');
+
+// 检测音乐文件是否可用，缺失时友好提示
+bgMusic.addEventListener('error', ()=>{
+  musicHint.textContent = '请把音乐命名为 music.mp3 放入同目录';
+  showHint();
+});
+
+function playMusic(){
+  const p = bgMusic.play();
+  if(p && p.then){
+    p.then(()=>{
+      musicBtn.classList.add('playing');
+      musicIcon.textContent = '♪';
+    }).catch(()=>{
+      musicBtn.classList.remove('playing');
+    });
+  }
+}
+function pauseMusic(){
+  bgMusic.pause();
+  musicBtn.classList.remove('playing');
+  musicIcon.textContent = '♪';
+}
+function showHint(){
+  musicHint.classList.add('show');
+  clearTimeout(musicHint._t);
+  musicHint._t = setTimeout(()=>musicHint.classList.remove('show'), 2600);
+}
+
+// 按钮点击切换播放/暂停
+musicBtn.addEventListener('click', ()=>{
+  if(bgMusic.paused){
+    playMusic();
+    musicHint.textContent = '正在播放 ♪ 我们的歌';
+  }else{
+    pauseMusic();
+    musicHint.textContent = '已暂停';
+  }
+  showHint();
+});
+
+// 首次进入弹出邀请浮层（浏览器禁止自动播放，用邀请替代）
+window.addEventListener('load', ()=>{
+  setTimeout(()=>musicInvite.classList.add('show'), 1200);
+});
+inviteYes.addEventListener('click', ()=>{
+  musicInvite.classList.remove('show');
+  playMusic();
+  musicHint.textContent = '正在播放 ♪ 我们的歌';
+  showHint();
+});
+inviteNo.addEventListener('click', ()=>{
+  musicInvite.classList.remove('show');
+});
+</script>
+</body>
+</html>
